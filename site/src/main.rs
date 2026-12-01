@@ -418,7 +418,7 @@ fn Home(root: String) -> Element {
                 p {
                     "I ran a short-term-rental business on my own, then did data analysis and lead
                      generation at Architechne. After Per Scholas IT Support, I joined the inaugural
-                     cohort of Pursuit's AI-Native Builder program, where I was technical director and
+                     cohort of Pursuit's AI-Native Builder program, where I was technical lead and
                      repo admin on a client capstone."
                 }
                 p {

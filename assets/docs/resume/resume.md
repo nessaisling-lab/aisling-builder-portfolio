@@ -15,7 +15,7 @@ AI-native builder. I build systems whose guarantees can be checked: Ed25519-sign
 
 ### Pursuit Client Capstone (NYC Nonprofit) -- New York, NY
 
-**Technical Director & Repo Admin**
+**Technical Lead & Repo Admin**
 Sep. – Nov. 2026
 
 - Gala guest list, private sponsor portal, and offline-first iPad check-in (React + TypeScript on Supabase); team of 4

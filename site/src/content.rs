@@ -192,7 +192,7 @@ pub const BUILDS: &[Build] = &[
         line: "One guest list for a NYC nonprofit's annual gala: a staff app, a private sponsor \
                portal, and an iPad check-in that keeps working offline.",
         stat: "180 of 223 PRs · 791 access-rule checks",
-        role: "Technical director & repo admin",
+        role: "Technical lead & repo admin",
         team: &[
             Person { name: "Natalie Walker", handle: "wsvdesign", role: "product lead, UI/UX lead" },
             Person { name: "Antonin Lesov", handle: "antoninlesov", role: "front end, UI/UX" },
@@ -258,7 +258,7 @@ pub const BUILDS: &[Build] = &[
             },
             Section {
                 title: "The hard part",
-                lead: "As technical director I owned the backend, and most of it is about who can do what.",
+                lead: "As technical lead I owned the backend, and most of it is about who can do what.",
                 points: &[
                     "Row-level security in Postgres for three staff roles, a sign-in hook that admits \
                      only the staff list, and 6-digit email codes instead of passwords.",
@@ -827,7 +827,7 @@ pub const JOBS: &[Job] = &[
     Job {
         when: "Sep – Nov 2026",
         org: "Pursuit client capstone (NYC nonprofit)",
-        role: "Technical director & repo admin",
+        role: "Technical lead & repo admin",
         body: "Gala guest list, sponsor portal and offline iPad check-in on a team of four. Postgres \
                row-level security, hashed single-purpose tokens, an append-only change log, a \
                ticketing-platform import and a Salesforce sync tested against a stand-in org; 180 of \

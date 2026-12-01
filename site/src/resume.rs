@@ -60,7 +60,7 @@ on small teams, with Claude Code. Inaugural cohort, Pursuit AI-Native Builder.";
 pub const EXPERIENCE: &[Entry] = &[
     Entry {
         org: "Pursuit Client Capstone (NYC Nonprofit)",
-        role: "Technical Director & Repo Admin",
+        role: "Technical Lead & Repo Admin",
         when: "Sep. – Nov. 2026",
         desc: "Gala guest list, private sponsor portal, and offline-first iPad check-in (React + \
                TypeScript on Supabase); team of 4.",
