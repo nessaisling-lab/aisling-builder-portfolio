@@ -120,6 +120,9 @@ pub struct World {
     /// The Projects garage: its walls, from which the floor, ceiling and door are mixed.
     /// Decorative: text there sits on its own panels.
     pub garage: Rgb,
+    /// The home page's room: its wall, behind her card and the window. Decorative: text there
+    /// sits on its own panels.
+    pub study: Rgb,
 }
 
 /// Day: light brass and clay tints (Aisling's choice, Nov 11: warm fits Sumer), the kit's
@@ -146,6 +149,7 @@ pub const DAY: World = World {
     earth: Rgb(0xE1, 0xCB, 0xA2),
     // a petrol slate deep enough that the white panels stand off it
     garage: Rgb(0x8F, 0xA8, 0xB0),
+    study: Rgb(0xA3, 0xB8, 0xBC),
 };
 
 /// Evening: the same desk in low light; the windows across the street come on.
@@ -170,6 +174,7 @@ pub const EVENING: World = World {
     mark: Rgb(0xE6, 0xD8, 0xA3),
     earth: Rgb(0x1A, 0x14, 0x0C),
     garage: Rgb(0x20, 0x2E, 0x2F),
+    study: Rgb(0x26, 0x33, 0x37),
 };
 
 // ── the invariants ───────────────────────────────────────────────────────────
@@ -217,7 +222,7 @@ pub fn css_vars(w: &World) -> String {
          \x20 --desk-face:{face};   /* ink {ri:.2}:1, muted {rm:.2}:1 */\n\
          \x20 --desk-top:{top};--desk-front:{front};--desk-cut:{cut};\n\
          \x20 --sky:{sky};--city:{city};--city-2:{city2};--lit:{lit};--unlit:{unlit};\n\
-         \x20 --chart-top:{ct};--chart-bottom:{cb};--mark:{mark};--earth:{earth};--garage:{garage};\n",
+         \x20 --chart-top:{ct};--chart-bottom:{cb};--mark:{mark};--earth:{earth};--garage:{garage};--study:{study};\n",
         name = w.name,
         face = w.desk_face.hex(),
         top = w.desk_top.hex(),
@@ -233,6 +238,7 @@ pub fn css_vars(w: &World) -> String {
         mark = w.mark.hex(),
         earth = w.earth.hex(),
         garage = w.garage.hex(),
+        study = w.study.hex(),
         ri = r(w.ink),
         rm = r(w.muted),
     )

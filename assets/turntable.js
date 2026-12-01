@@ -1,12 +1,13 @@
-// Live 3D for the Projects hall. The build on show turns on the turntable, smooth and sharp at
-// any size, in the brand kit's matte light (the same hemisphere and sun as its renderer), and a
-// drag spins it. The small models in the select strip turn the same way while pointed at or on
-// show. All of it is optional: without this module, or without WebGL, the flipbook strips stay,
-// and they still turn.
+// Live 3D for the home page's room and the Projects hall. In the hall the build on show turns on
+// the turntable, smooth and sharp at any size, in the brand kit's matte light (the same hemisphere
+// and sun as its renderer), and a drag spins it. The small models on the home page's plates and in
+// the hall's list turn the same way while pointed at or on show, and each room's props are drawn
+// from its own camera. All of it is optional: without this module, or without WebGL, the flipbook
+// strips stay, and they still turn.
 import * as THREE from './vendor/three.module.min.js';
 
 const hall = document.querySelector('.hall');
-if (hall) start().catch(() => {});
+if (hall || document.querySelector('[data-props]')) start().catch(() => {});
 
 async function start() {
   const calm = () => {
@@ -85,11 +86,12 @@ async function start() {
     scene.remove(m.pivot);
   };
 
-  // The turntable: one canvas, moved to whichever build is on show.
+  // The turntable (Projects only): one canvas, moved to whichever build is on show.
   const canvas = big.domElement;
+  let on = null, angle = 0, drag = null, seen = true;
+  if (hall) {
   canvas.className = 'turntable-3d';
   canvas.setAttribute('aria-hidden', 'true');
-  let on = null, angle = 0, drag = null, seen = true;
   const size = () => {
     const box = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
     if (box.width) big.setSize(Math.round(box.width * dpr), Math.round(box.height * dpr), false);
@@ -120,10 +122,11 @@ async function start() {
   canvas.addEventListener('pointerup', release);
   canvas.addEventListener('pointercancel', release);
   new IntersectionObserver((es) => { seen = es[0].isIntersecting; }).observe(hall);
+  }
 
   // The select strip: each tile's model drawn sharp once, then turning while it's pointed at
   // or on show. One small renderer draws for all of them.
-  const tiles = [...hall.querySelectorAll('.tile[data-model]:not([data-model=""])')].map((a) => {
+  const tiles = [...document.querySelectorAll('.tile[data-model]:not([data-model=""]), .nb-plate[data-model]:not([data-model=""])')].map((a) => {
     const c = document.createElement('canvas');
     c.className = 'tile-3d';
     c.width = c.height = 96;
@@ -149,15 +152,15 @@ async function start() {
   // The room's props (the contact desk, the tool chest), drawn once into a canvas over the
   // drawing from the hall's own camera: garage.rs projects the walls with the same numbers.
   // Again on resize; never per frame, since nothing in the room moves.
-  const box = hall.querySelector('.hall-box');
-  const props = JSON.parse(box.dataset.props || '[]');
+  const box = document.querySelector('[data-props]');
+  const props = box ? JSON.parse(box.dataset.props || '[]') : [];
   if (props.length) {
-    const [W, H, f, vx, vy, half, eye, , back] = box.dataset.room.split(' ').map(Number);
+    const [W, H, f, vx, vy, half, eye, , back, desk, front] = box.dataset.room.split(' ').map(Number);
     const room = stage(2, 2), set = new THREE.Scene(), pc = room.domElement;
     pc.className = 'props-3d';
     pc.setAttribute('aria-hidden', 'true');
     pc.style.removeProperty('display');  // three.js sets it inline, over the stylesheet that hides the room on phones
-    box.querySelector('.hall-draw').after(pc);
+    box.querySelector('.hall-draw, .study-draw').after(pc);
     // A camera looking level down the hall, its vanishing point off centre, as garage.rs draws it.
     const eyeCam = new THREE.PerspectiveCamera(), n = 0.1;
     eyeCam.position.set(0, eye, 0);
@@ -173,10 +176,16 @@ async function start() {
     Object.assign(lamp.shadow.camera, { left: -back, right: back, top: back, bottom: -back, near: 0.1, far: 60 });
     lamp.shadow.bias = -0.0005;
     set.add(new THREE.HemisphereLight(0xffffff, 0x888888, 1.8), lamp, lamp.target);
-    // Shadows fall on the floor and the right wall the props stand against.
+    // Shadows fall where the props stand: the hall's floor and right wall, or the desk top and
+    // the wall behind it.
     const catcher = (w, h, place) => { const c = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.ShadowMaterial({ opacity: 0.22 })); c.receiveShadow = true; place(c); set.add(c); };
-    catcher(half * 2, back, (c) => { c.rotation.x = -Math.PI / 2; c.position.set(0, 0, -back / 2); });
-    catcher(back, 4, (c) => { c.rotation.y = -Math.PI / 2; c.position.set(half, 2, -back / 2); });
+    if (desk) {
+      catcher(half * 2, back - front, (c) => { c.rotation.x = -Math.PI / 2; c.position.set(0, desk, -(back + front) / 2); });
+      catcher(half * 2, 4 - desk, (c) => { c.position.set(0, (4 + desk) / 2, -back); });  // above the desk only: below it is the desk's front
+    } else {
+      catcher(half * 2, back, (c) => { c.rotation.x = -Math.PI / 2; c.position.set(0, 0, -back / 2); });
+      catcher(back, 4, (c) => { c.rotation.y = -Math.PI / 2; c.position.set(half, 2, -back / 2); });
+    }
     const paintRoom = () => {
       const w = box.clientWidth, dpr = Math.min(devicePixelRatio || 1, 2);
       if (!pc.offsetWidth || !w) return;
@@ -186,8 +195,9 @@ async function start() {
     Promise.all(props.map((p) => fetch(p.url).then((r) => r.json()).then((j) => {
       const o = loader.parse(j);
       o.traverse((m) => { if (m.isMesh) m.castShadow = m.receiveShadow = true; });
-      o.position.set(p.x, 0, -p.z);
+      o.position.set(p.x, p.y || 0, -p.z);
       o.rotation.y = p.turn;
+      o.scale.setScalar(p.s || 1);
       set.add(o);
     }))).then(() => {
       paintRoom();

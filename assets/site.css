@@ -10,21 +10,21 @@
   --desk-face:#F4EAD5;   /* ink 14.39:1, muted 5.69:1 */
   --desk-top:#EAD9B6;--desk-front:#E1CBA2;--desk-cut:#B7996C;
   --sky:#CAE3ED;--city:#859DA6;--city-2:#5F7984;--lit:#A9C4CF;--unlit:#A9C4CF;
-  --chart-top:#DCEBF1;--chart-bottom:#F2E9D8;--mark:#0C606D;--earth:#E1CBA2;--garage:#8FA8B0;
+  --chart-top:#DCEBF1;--chart-bottom:#F2E9D8;--mark:#0C606D;--earth:#E1CBA2;--garage:#8FA8B0;--study:#A3B8BC;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme=light]){
   /* evening */
   --desk-face:#3B3121;   /* ink 11.04:1, muted 5.76:1 */
   --desk-top:#312718;--desk-front:#271D10;--desk-cut:#62533C;
   --sky:#1B2A3C;--city:#0E1C28;--city-2:#08131C;--lit:#E6D8A3;--unlit:#162633;
-  --chart-top:#08121B;--chart-bottom:#1F3045;--mark:#E6D8A3;--earth:#1A140C;--garage:#202E2F;
+  --chart-top:#08121B;--chart-bottom:#1F3045;--mark:#E6D8A3;--earth:#1A140C;--garage:#202E2F;--study:#263337;
 }}
 :root[data-theme=dark]{
   /* evening */
   --desk-face:#3B3121;   /* ink 11.04:1, muted 5.76:1 */
   --desk-top:#312718;--desk-front:#271D10;--desk-cut:#62533C;
   --sky:#1B2A3C;--city:#0E1C28;--city-2:#08131C;--lit:#E6D8A3;--unlit:#162633;
-  --chart-top:#08121B;--chart-bottom:#1F3045;--mark:#E6D8A3;--earth:#1A140C;--garage:#202E2F;
+  --chart-top:#08121B;--chart-bottom:#1F3045;--mark:#E6D8A3;--earth:#1A140C;--garage:#202E2F;--study:#263337;
 }
 
 
@@ -87,16 +87,25 @@ body{min-height:100vh;text-rendering:optimizeLegibility;-webkit-font-smoothing:a
 .dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--ok)}
 
 /* ── home: the room ──────────────────────────────────────── */
-.room{background:var(--surface);border-bottom:0;overflow:hidden}
-/* Left: her card. Right: the window across the top; under it the laptop, and the tablet and
-   reeds standing beside it. Card, laptop and things all end on the desk's top edge. */
-.scene{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,11fr) auto;grid-template-rows:auto auto;
-  grid-template-areas:"card window window" "card laptop things";
-  column-gap:clamp(1.5rem,3.5vw,3rem);padding-top:clamp(1.25rem,2.5vw,2rem)}
+/* A desk against the wall, seen from the chair, drawn by site/src/study.rs on a 1440 x 940 box:
+   her card and its note pinned to the wall, the city through a long window, the work on a
+   monitor on the desk (study.rs places it, and draws its stand), the clay tablet in front, the
+   drawers in the desk's front; turntable.js draws the props from the same camera. Narrower than
+   a desktop it becomes a column: card, note, window, projects, tablet, drawers. */
+.room{background:var(--study);overflow:hidden}
+.study-box{position:relative;display:flex;flex-direction:column;gap:1.25rem;max-width:var(--wrap);margin:0 auto;padding:clamp(1.25rem,2.5vw,2rem) var(--gutter) 2rem}
+.study-draw{display:none}
+.study-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.s-wall{fill:var(--study)}.s-rail{fill:color-mix(in oklab,var(--study) 80%,var(--ink))}
+.s-glow{stop-color:var(--brass);stop-opacity:.28}.s-glow-end{stop-opacity:0}
+.s-top{fill:var(--desk-top)}.s-grain{stroke:var(--desk-cut);stroke-opacity:.45;stroke-width:1.2}
+.s-pool{fill:var(--brass);fill-opacity:.16}
+.s-lip{fill:var(--desk-cut)}.s-front{fill:var(--desk-front)}
+.s-neck{fill:var(--asphalt-r)}.s-foot{fill:var(--asphalt-r)}
 
 /* her card, pinned to the wall */
-.card{grid-area:card;align-self:start;position:relative;padding:1.6rem 1.75rem 1.75rem;background:var(--bg);border-radius:var(--r-m);
-  box-shadow:inset 0 0 0 1px var(--line-strong),inset 0 0 0 4px var(--bg),inset 0 0 0 5px var(--line),0 1px 2px var(--shadow)}
+.card{position:relative;padding:1.6rem 1.75rem 1.75rem;background:var(--bg);border-radius:var(--r-m);
+  box-shadow:inset 0 0 0 1px var(--line-strong),inset 0 0 0 4px var(--bg),inset 0 0 0 5px var(--line),0 12px 30px -18px var(--shadow)}
 .pin{position:absolute;left:50%;top:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--enamel);box-shadow:0 1px 2px var(--shadow)}
 .id{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1.25rem;align-items:start}
 .id-photo{width:7.5rem;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-s);box-shadow:0 0 0 1px var(--line-strong)}
@@ -108,12 +117,16 @@ body{min-height:100vh;text-rendering:optimizeLegibility;-webkit-font-smoothing:a
 .id-rows .open{display:flex;align-items:flex-start;gap:.45rem;text-wrap:balance}
 .id-rows .nw{white-space:nowrap}
 .id-rows .open::before{content:"";flex:none;margin-top:.38em;width:.6rem;height:.6rem;border-radius:50%;background:var(--ok)}
-.card h1{font-size:clamp(1.85rem,2.6vw,2.25rem);margin-top:1.4rem;max-width:17ch}
-.nb .story{margin-top:1.1rem;color:var(--ink);max-width:52ch}
-.card .actions{margin-top:1.25rem}
+.card h1{font-size:clamp(1.85rem,2.6vw,2.15rem);margin-top:1.2rem;max-width:19ch}
+.nb .story{margin-top:1rem;color:var(--ink);max-width:52ch}
+.card .actions{margin-top:1.15rem}
+/* what she's after, on a note under the card */
+.study-box .now-list{margin:0;padding:.75rem 1.1rem;background:var(--bg);border-radius:var(--r-s);box-shadow:inset 0 0 0 1px var(--line-strong),0 10px 24px -16px var(--shadow)}
+.nb .now-list dd{text-align:left;font:400 .95rem/1.4 var(--body)}
+.nb .now-list dt{font-weight:600;color:var(--ink-2)}
 
 /* the window onto the city: drawn by site/src/skyline.rs */
-.window{grid-area:window;position:relative;align-self:start;margin:10px 10px 30px;height:clamp(12rem,19vw,17rem);background:var(--sky);border-radius:6px;
+.window{position:relative;margin:10px 10px 30px;height:clamp(12rem,19vw,17rem);background:var(--sky);border-radius:6px;
   box-shadow:0 0 0 10px var(--bg),0 0 0 11px var(--line-strong)}
 .window::before{content:"";position:absolute;left:-18px;right:-18px;bottom:-30px;height:14px;border-radius:3px;background:var(--bg);box-shadow:0 0 0 1px var(--line-strong)}
 .window::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:10px;margin-left:-5px;background:var(--bg);box-shadow:0 0 0 1px var(--line-strong)}
@@ -124,9 +137,9 @@ body{min-height:100vh;text-rendering:optimizeLegibility;-webkit-font-smoothing:a
 .skyline .pn{fill:var(--unlit)}
 .skyline .pn.on{fill:var(--lit)}
 
-/* the laptop, open to the work */
-.laptop{grid-area:laptop;align-self:end;margin-top:1rem;background:var(--asphalt-r);border-radius:var(--r-m) var(--r-m) 0 0;padding:10px 10px 0}
-.screen{background:var(--surface);border-radius:6px 6px 0 0;padding:.85rem .9rem 1rem;container-type:inline-size}
+/* the monitor, open to the work */
+.laptop{background:var(--asphalt-r);border-radius:var(--r-m);padding:10px}
+.screen{background:var(--surface);border-radius:6px;padding:.85rem .9rem 1rem;container-type:inline-size}
 .screen-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem;font:800 1.1rem/1.2 var(--display);font-stretch:108%;margin-bottom:.7rem}
 .hint{display:inline-flex;align-items:baseline;gap:.35rem;font:400 .9rem/1 var(--body);color:var(--muted)}
 .hint .cun{font-size:.95rem;color:var(--ink-2)}
@@ -134,7 +147,8 @@ body{min-height:100vh;text-rendering:optimizeLegibility;-webkit-font-smoothing:a
 @container (min-width:30rem){.plates{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .plates .nb-plate{height:100%;min-height:84px}
 .plates .nb-plate-s{font-size:.86rem}
-.plate-model{width:40px;height:40px;object-fit:contain}
+.plate-model,.nb-plate .tile-3d{width:40px;height:40px;object-fit:contain}
+.nb-plate.live .plate-model{display:none}
 /* The 3D models turn clockwise on a turntable, like a car in a garage menu: a strip of 72 views
    played with steps(). Still until hovered or focused; the build on the lift keeps turning. The
    kit stops every animation for reduced motion, which leaves the first view. */
@@ -145,20 +159,19 @@ body{min-height:100vh;text-rendering:optimizeLegibility;-webkit-font-smoothing:a
 .screen-more{margin-top:.75rem;font-size:.95rem}
 
 /* the clay tablet: a <details>, so the easter egg needs no script */
-.things{grid-area:things;align-self:end;display:flex;align-items:flex-end;justify-content:flex-end;gap:1.1rem;margin-top:1.5rem}
+.things{display:flex;align-items:flex-end;justify-content:flex-end;gap:1.1rem}
 .tablet{position:relative}
 .tablet summary{list-style:none;display:grid;place-content:center;gap:.45rem;width:5.8rem;height:7.4rem;cursor:pointer;
   background:var(--desk-top);color:var(--ink-2);border-radius:18px 18px 10px 10px;font-size:1.3rem;text-align:center;
-  box-shadow:inset 0 0 0 1px var(--desk-cut),inset 0 0 0 5px var(--desk-top),inset 0 0 0 6px var(--desk-cut);
+  box-shadow:inset 0 0 0 1px var(--desk-cut),inset 0 0 0 5px var(--desk-top),inset 0 0 0 6px var(--desk-cut),0 8px 14px -8px var(--shadow);
   transition:transform .25s var(--ease)}
 .tablet summary::-webkit-details-marker{display:none}
 .tablet summary:hover{transform:translateY(-3px)}
-.tablet-cue{position:absolute;right:0;bottom:calc(100% + .5rem);white-space:nowrap;font:600 .85rem/1.2 var(--body);color:var(--muted)}
+.tablet-cue{position:absolute;right:0;bottom:calc(100% + .5rem);white-space:nowrap;font:600 .85rem/1.2 var(--body);color:var(--ink)}
 .tablet[open] .tablet-cue{display:none}
 .tablet-says{position:absolute;right:0;bottom:calc(100% + .6rem);width:16rem;z-index:5;padding:.7rem .9rem;background:var(--surface);color:var(--ink);
   border-radius:var(--r-s);box-shadow:0 0 0 1px var(--line-strong),0 8px 20px -10px var(--shadow);font-size:.95rem;line-height:1.4}
 .tablet-says .nb-place{display:block;color:var(--ink-2);margin-bottom:.2rem}
-
 .reeds{position:relative;width:2.9rem;height:8.5rem}
 .reeds i{position:absolute;bottom:2.6rem;width:5px;height:5.8rem;border-radius:3px;background:var(--desk-cut)}
 .reeds i:nth-child(1){left:.45rem;transform:rotate(-5deg)}
@@ -166,8 +179,7 @@ body{min-height:100vh;text-rendering:optimizeLegibility;-webkit-font-smoothing:a
 .reeds i:nth-child(3){left:2.1rem;height:5.2rem;transform:rotate(6deg)}
 .reeds b{position:absolute;left:0;bottom:0;width:2.9rem;height:2.9rem;border-radius:5px 5px 7px 7px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-strong)}
 
-/* the desk, and its drawers */
-.desk{background:var(--desk-front);border-top:16px solid var(--desk-top);box-shadow:inset 0 1px 0 var(--desk-cut);padding:1.4rem 0 2rem}
+/* the drawers, in the desk's front */
 .drawers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .drawer{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1rem;align-items:center;align-content:center;min-height:7.5rem;padding:1rem 1.25rem;
   background:var(--desk-face);border-radius:var(--r-s);text-decoration:none;
@@ -179,24 +191,28 @@ body{min-height:100vh;text-rendering:optimizeLegibility;-webkit-font-smoothing:a
 .drawer:hover,.drawer:focus-visible{transform:translateY(4px);box-shadow:inset 0 0 0 1px var(--ink-2),0 -1px 0 var(--desk-cut)}
 .drawer:hover .drawer-t{color:var(--accent)}
 
-/* her story, below the desk */
-.prose{max-width:var(--measure)}
+/* her story, below the room */
+.prose{max-width:min(var(--measure),58ch)}
 .prose p+p{margin-top:1rem}
 .prose p:first-child{font-size:1.15rem}
-.now-list{margin-top:2.25rem;max-width:56rem}
-.nb .now-list dd{text-align:left;font:400 1rem/1.5 var(--body)}
-.nb .now-list dt{font-weight:600;color:var(--ink-2)}
 
-/* Too narrow for the tablet beside the laptop (its plates would stack): it stands under the card. */
-@media (max-width:85rem){
-  .scene{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"card window" "card laptop" "things laptop"}
-}
-@media (max-width:64rem){
-  .scene{grid-template-columns:minmax(0,1fr);grid-template-areas:"card" "window" "laptop" "things";row-gap:1.25rem}
-  .things{margin-top:0}
-  .card h1{max-width:20ch}
-  .laptop{border-radius:var(--r-m);padding-bottom:10px}
-  .screen{border-radius:6px}
+.study-left{display:flex;flex-direction:column;gap:1.25rem}
+.study-left > *{max-width:38rem}
+/* A wide desktop: the room, everything in its place. */
+@media (min-width:85rem){
+  .study-box{display:block;max-width:1440px;padding:0;aspect-ratio:1440/940}
+  .study-box > *{position:absolute;margin:0}
+  .study-draw{display:block;inset:0}
+  .study-box .study-left{left:5.7%;top:3.4%;width:33.6%;gap:1rem}
+  .study-left > *{max-width:none}
+  .study-box .window{left:42.2%;top:2.8%;width:52%;height:14.6%;margin:0}
+  .study-box .laptop{left:var(--l);top:var(--t);width:var(--w);height:var(--h);display:flex}
+  .study-box .screen{flex:1;overflow:hidden}
+  .study-box .things{left:40%;top:50.4%}
+  .study-box .tablet-cue{right:auto;left:calc(100% + .6rem);bottom:.4rem}
+  .study-box .reeds{display:none}
+  .study-box .drawers{left:5.7%;right:5.7%;bottom:2.4%}
+  .study-box .drawer{min-height:0}
 }
 @media (max-width:40rem){
   .id{grid-template-columns:5.5rem minmax(0,1fr);gap:.85rem}
@@ -206,9 +222,7 @@ body{min-height:100vh;text-rendering:optimizeLegibility;-webkit-font-smoothing:a
   .plates{grid-template-columns:minmax(0,1fr)}
   .drawers{grid-template-columns:minmax(0,1fr)}
   .drawer{min-height:0}
-  .window{margin:10px 10px 30px}
 }
-
 /* ── projects index ──────────────────────────────────────── */
 /* ── projects: the hall ──────────────────────────────────── */
 /* A garage seen down its middle, drawn by site/src/garage.rs on a 1440 x 836 box; the panels

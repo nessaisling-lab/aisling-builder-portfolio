@@ -75,7 +75,6 @@ pub struct Build {
     /// A shell command a reader can run to check a claim themselves.
     pub verify: Option<(&'static str, &'static str)>,
     pub note: Option<&'static str>,
-    pub featured: bool,
 }
 
 pub const BUILDS: &[Build] = &[
@@ -181,7 +180,6 @@ pub const BUILDS: &[Build] = &[
              the file it downloaded: the terminal output is real. Narrated in a synthetic clone of my \
              own voice, made on my machine; made with Claude Code.",
         ),
-        featured: false,
     },
     Build {
         slug: "gala-guest-list",
@@ -341,7 +339,6 @@ pub const BUILDS: &[Build] = &[
              neutral stand-in. Narrated in a synthetic clone of my own voice, made on my machine; made \
              with Claude Code.",
         ),
-        featured: true,
     },
     Build {
         slug: "resona",
@@ -427,7 +424,6 @@ pub const BUILDS: &[Build] = &[
              opened no connections while transcribing; Microsoft's WebView2 runtime, which draws the \
              interface, made one, to Microsoft. Narrated in a synthetic clone of my own voice, made on my machine; made with Claude Code.",
         ),
-        featured: true,
     },
     Build {
         slug: "nisaba",
@@ -485,7 +481,6 @@ pub const BUILDS: &[Build] = &[
         ],
         verify: None,
         note: None,
-        featured: false,
     },
     Build {
         slug: "siteassure",
@@ -553,7 +548,6 @@ pub const BUILDS: &[Build] = &[
              transcribes both on the GPU. Narration and notes are a synthetic clone of my own voice, made on my \
              machine; made with Claude Code.",
         ),
-        featured: true,
     },
     Build {
         slug: "ziqpu",
@@ -627,7 +621,6 @@ pub const BUILDS: &[Build] = &[
             "Recorded from v1.6.1 on a clean profile, with invented birth data; the readings shown come from the \
              local template. Narrated in a synthetic clone of my own voice, made on my machine; made with Claude Code.",
         ),
-        featured: true,
     },
     Build {
         slug: "excalidraw",
@@ -696,7 +689,6 @@ pub const BUILDS: &[Build] = &[
             "Recorded from the live demo with its default timings; the 15-second wait before the prompt is cut \
              and labelled. A pitch prototype, not affiliated with Excalidraw. Narrated in a synthetic clone of my own voice, made on my machine; made with Claude Code.",
         ),
-        featured: false,
     },
 ];
 
@@ -1063,13 +1055,6 @@ mod tests {
             assert!(first.points.is_empty(), "{} opening section must carry its claim in prose", b.name);
             assert!(b.sections.iter().any(|s| s.title == "What it doesn't do"), "{} hides its limits", b.name);
         }
-    }
-
-    /// The laptop on the home desk holds four plates, one per project world Aisling named
-    /// (Nov 11): a 2 x 2 screen. A fifth would wrap onto a lonely row.
-    #[test]
-    fn four_builds_on_the_laptop() {
-        assert_eq!(BUILDS.iter().filter(|b| b.featured).count(), 4);
     }
 
     #[test]

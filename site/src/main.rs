@@ -11,6 +11,7 @@ mod garage;
 mod resume;
 mod sky;
 mod skyline;
+mod study;
 mod theme;
 
 use content::*;
@@ -190,8 +191,8 @@ fn page(root: &str, path: &str, title: &str, desc: &str, body: Element) -> Strin
     let (t, d) = (esc(&full_title), esc(desc));
     let canonical = if path == "404" { SITE_URL.to_string() } else { format!("{SITE_URL}{path}") };
     let robots = if path == "404" { "<meta name=\"robots\" content=\"noindex\">\n" } else { "" };
-    // three.js loads on the Projects hall only, where the turntable needs it.
-    let three = if path == "work/" {
+    // three.js loads where there's 3D: the home page's room and the Projects hall.
+    let three = if path.is_empty() || path == "work/" {
         format!("<script type=\"module\" src=\"{root}assets/turntable.js\"></script>\n")
     } else {
         String::new()
@@ -299,17 +300,21 @@ fn Foot(root: String) -> Element {
 
 // ── home: the desk at the window ─────────────────────────────────────────────
 //
-// One room, seen straight on: her card pinned to the wall, the city through the window,
-// the work open on the laptop, a clay tablet beside it, and the other sections in the
-// desk's drawers. Every object is a way in except the reeds and the skyline, which are
-// marked aria-hidden. Without CSS it reads top to bottom as card, projects, sections.
+// One room, seen from the chair (study.rs draws it): her card pinned to the wall with a note
+// of what she's after under it, the city through a long window, the work on a monitor on the
+// desk, a clay tablet in front of it, 3D props (turntable.js), and the other sections in the
+// desk's drawers. Every object is a way in except the props and the skyline. Narrower than a
+// desktop it stacks; without CSS it reads top to bottom as card, note, projects, sections.
 
 #[component]
 fn Home(root: String) -> Element {
     let skyline = skyline::svg();
     rsx! {
         div { class: "room",
-            div { class: "wrap scene",
+            div { class: "study-box", "data-room": study::room(), "data-props": study::props_json(&root),
+                div { class: "study-draw", dangerous_inner_html: study::svg() }
+                // Her card and its note, one column, so the note always starts under the card.
+                div { class: "study-left",
                 section { class: "card", "aria-labelledby": "who",
                     span { class: "pin", "aria-hidden": "true" }
                     div { class: "id",
@@ -342,10 +347,17 @@ fn Home(root: String) -> Element {
                         a { class: "nb-btn", href: "mailto:{EMAIL}", "Email me" }
                     }
                 }
+                // What she's after, and what's new, on a note under her card.
+                dl { class: "nb-spec now-list",
+                    dt { "Looking" } dd { "Rust, security and privacy, AI, and backend roles in New York, on-site or hybrid." }
+                    dt { "Capstone" } dd { "Presented at Pursuit Demo Day on Nov 9, 2026, then handed the code and docs to the client." }
+                    dt { "Recently" } dd { "Found and closed a forgery path in HouseCheck's signed export by writing an independent verifier." }
+                }
+                }
 
                 div { class: "window", "aria-hidden": "true", dangerous_inner_html: "{skyline}" }
 
-                section { class: "laptop", "aria-labelledby": "projects-h",
+                section { class: "laptop", style: "{study::monitor_spot()}", "aria-labelledby": "projects-h",
                     div { class: "screen",
                         h2 { id: "projects-h", class: "screen-h",
                             "Projects"
@@ -356,12 +368,12 @@ fn Home(root: String) -> Element {
                             }
                         }
                         ol { class: "plates",
-                            for (i, b) in BUILDS.iter().filter(|b| b.featured).enumerate() {
-                                Plate { root: root.clone(), n: i + 1, slug: b.slug.to_string() }
+                            for (i, slug) in ON_MONITOR.iter().enumerate() {
+                                Plate { root: root.clone(), n: i + 1, slug: slug.to_string() }
                             }
                         }
                         p { class: "screen-more",
-                            a { href: "{root}work/", "All projects, including HouseCheck and Nisaba →" }
+                            a { href: "{root}work/", "All projects, including Resona, Ziqpu and Nisaba →" }
                         }
                     }
                 }
@@ -382,11 +394,7 @@ fn Home(root: String) -> Element {
                 }
                 div { class: "reeds", "aria-hidden": "true", i {} i {} i {} b {} }
                 }
-            }
-        }
-
-        div { class: "desk",
-            nav { class: "wrap drawers", "aria-label": "More about Aisling",
+                nav { class: "drawers", "aria-label": "More about Aisling",
                 a { class: "drawer", href: "{root}experience/",
                     span { class: "pull", "aria-hidden": "true" }
                     span { class: "drawer-t", "Experience" }
@@ -402,6 +410,7 @@ fn Home(root: String) -> Element {
                     span { class: "drawer-t", "School" }
                     span { class: "drawer-s", "Pursuit, Per Scholas, Vaughn College" }
                     span { class: "drawer-x", span { class: "nb-place", lang: "sux-Latn", "é-dub-ba" } " · the tablet house" }
+                }
                 }
             }
         }
@@ -427,11 +436,6 @@ fn Home(root: String) -> Element {
                      test every piece before it ships."
                 }
             }
-            dl { class: "nb-spec now-list",
-                dt { "Capstone" } dd { "Presented at Pursuit Demo Day on Nov 9, 2026, then handed the code and docs to the client." }
-                dt { "Looking" } dd { "Rust, security and privacy, AI, and backend roles in New York, on-site or hybrid." }
-                dt { "Recently" } dd { "Found and closed a forgery path in HouseCheck's signed export by writing an independent verifier." }
-            }
         }
     }
 }
@@ -439,11 +443,13 @@ fn Home(root: String) -> Element {
 /// A numbered plate: number and model on the left, name and the hardest number on the right.
 #[component]
 fn Plate(root: String, n: usize, slug: String) -> Element {
-    let b = BUILDS.iter().find(|b| b.slug == slug).expect("featured build exists");
+    let b = BUILDS.iter().find(|b| b.slug == slug).expect("monitor build exists");
     let num = format!("{n:02}");
     rsx! {
         li {
             a { class: "nb-plate", href: "{root}work/{b.slug}/",
+                // The model for live 3D; turntable.js draws it, and the flipbook stands in until then.
+                "data-model": plate_model(b.slug).map(|(f, _)| format!("{root}brand/library/{f}-model.json")).unwrap_or_default(),
                 span { class: "nb-plate-no",
                     if let Some((file, _)) = plate_model(b.slug) {
                         img { class: "plate-model turn", src: "{root}brand/library/{file}-turn.webp", alt: "", width: "64", height: "64" }
@@ -468,6 +474,10 @@ const ON_SHOW: &str = "gala-guest-list";
 /// numbered cycles, then L3's pitch and capstone. Resona (L2, its cycle not stated on this
 /// site) and Nisaba (a founder build, outside the program) follow.
 const PROGRAM: [&str; 7] = ["siteassure", "ziqpu", "housecheck", "excalidraw", "gala-guest-list", "resona", "nisaba"];
+
+/// The four builds on the home desk's monitor, in order: the most recent, professional work
+/// first (Dec 1). A 2 x 2 screen; the rest wait behind "All projects".
+const ON_MONITOR: [&str; 4] = ["gala-guest-list", "excalidraw", "housecheck", "siteassure"];
 
 /// The builds in hall order, Rust first, then team and client work. The hall's doors, the
 /// select strip and the arrow keys all follow it.
@@ -1468,6 +1478,15 @@ mod tests {
         let mut b: Vec<&str> = BUILDS.iter().map(|b| b.slug).collect();
         b.sort();
         assert_eq!(p, b, "Program order must name every build once, or sorting by it drops one");
+    }
+
+    #[test]
+    fn monitor_names_four_distinct_builds() {
+        use crate::{BUILDS, ON_MONITOR};
+        for (i, s) in ON_MONITOR.iter().enumerate() {
+            assert!(BUILDS.iter().any(|b| b.slug == *s), "{s} is not a build");
+            assert!(!ON_MONITOR[i + 1..].contains(s), "{s} is on the monitor twice");
+        }
     }
 
     #[test]
