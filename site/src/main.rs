@@ -52,8 +52,8 @@ fn main() -> std::io::Result<()> {
     write(&cv.join("resume.json"), &resume::to_json(), &mut written)?;
 
     let home = rsx! { Home { root: "".to_string() } };
-    write(&out.join("index.html"), &page("", "", "AI-native builder, Rust first",
-        "Aisling (Stan) Leiva-Davila builds with AI in New York: she makes the architecture calls, writes the specs, and reviews, tests and ships, Rust first.",
+    write(&out.join("index.html"), &page("", "", "AI-native builder: Rust, systems & security",
+        "Aisling (Stan) Leiva-Davila builds with AI in New York: she makes the architecture calls, writes the specs, and reviews, tests and ships, mostly in Rust.",
         home), &mut written)?;
 
     let work = rsx! { Work { root: "../".to_string() } };

@@ -77,7 +77,7 @@ await shoot(shell(`<div class="og" style="grid-template-columns:600px 1fr">
 <img class="id-photo" src="assets/portrait@2x.jpg" alt="" style="width:120px">
 <div><p style="font:800 32px/1.1 var(--display);font-stretch:108%;text-wrap:balance">Aisling (Stan) Leiva-Davila</p>
 <p class="nb-place" style="font-size:22px;color:var(--ink-2);margin-top:8px">New York</p>
-<p style="font:600 21px/1.3 var(--body);color:var(--ink-2);margin-top:6px">AI-native builder, Rust first</p></div></div>
+<p style="font:600 21px/1.3 var(--body);color:var(--ink-2);margin-top:6px">AI-native builder: Rust, systems &amp; security</p></div></div>
 <h1 style="font-size:44px;line-height:1.05;margin-top:auto">I build with AI the way a smith works a forge.</h1>
 </section>
 <div class="window" aria-hidden="true">${skyline}</div>

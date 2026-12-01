@@ -572,7 +572,7 @@ pub const BUILDS: &[Build] = &[
             Fig { v: "0", k: "API keys or network needed" },
             Fig { v: "Q6_K", k: "Qwen3 14B, picked by benchmark on this laptop" },
         ],
-        stack: &["Rust", "Dioxus", "axum", "Postgres", "MCP", "ANISE / JPL ephemeris", "local models"],
+        stack: &["Rust", "Dioxus", "axum", "MCP", "ANISE / JPL ephemeris", "local models"],
         links: &[Link { label: "Source", href: "https://github.com/nessaisling-lab/Ziqpu-L2-Cycle-3" }],
         media: Some(Media {
             video: "assets/work/ziqpu/walkthrough.mp4",
@@ -991,7 +991,7 @@ pub const TOOLS: &[Tool] = &[
         used: &[] },
     Tool { name: "Python", what: "A general-purpose language, the usual choice for data work.", used: &[] },
     Tool { name: "SQL (Postgres, MySQL)", what: "The language of relational databases, in two of the most common ones.",
-        used: &[("ziqpu", "Postgres"), ("gala-guest-list", "Postgres")] },
+        used: &[("gala-guest-list", "Postgres")] },
     Tool { name: "WGSL", what: "WebGPU's shading language, for programs that run on the graphics card.", used: &[("nisaba", "WGSL")] },
     Tool { name: "Claude Code", what: "Anthropic's coding agent, in the terminal and the editor.",
         used: &[("gala-guest-list", "Claude Code")] },
