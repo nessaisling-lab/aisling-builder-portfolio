@@ -841,8 +841,8 @@ pub const JOBS: &[Job] = &[
     },
     Job {
         when: "Jul 2017 – Jan 2020",
-        org: "Airbnb",
-        role: "Self-employed property manager",
+        org: "Self-employed",
+        role: "Airbnb host & property manager",
         body: "Ran a short-term-rental business solo for 2.5 years: listing, marketing, bookkeeping, \
                vendors, guests.",
     },
@@ -928,7 +928,7 @@ pub const JOB_FACTS: &[(&str, &[&str])] = &[
         "Postgres row-level security", "Salesforce sync, stand-in org"]),
     ("Nisaba Capital Charting", &["~25k lines of native Rust", "132 tests · zero warnings", "Built solo in 30 days"]),
     ("Architechne", &["Python + AI scraper", "Manual research cut about 50%", "MySQL territory database"]),
-    ("Airbnb", &["2.5 years, solo", "Listing · marketing · bookkeeping"]),
+    ("Self-employed", &["2.5 years, solo", "Listing · marketing · bookkeeping"]),
 ];
 
 pub fn job_facts(org: &str) -> &'static [&'static str] {

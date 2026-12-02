@@ -41,9 +41,9 @@ Sep. 2025 – Mar. 2026
 - Sourced luxury interior-designer, architect, and residential-developer leads for a NYC design partnership business
 - Built a Python + AI web scraper over NYC tri-state directories and a MySQL territory database, cutting manual research ~50%
 
-### Airbnb -- Flushing, NY
+### Self-Employed -- Flushing, NY
 
-**Self-Employed Property Manager (Owner-Operator)**
+**Airbnb Host & Property Manager (Owner-Operator)**
 Jul. 2017 – Jan. 2020
 
 

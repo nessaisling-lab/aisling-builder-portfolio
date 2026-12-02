@@ -109,8 +109,8 @@ pub const EXPERIENCE: &[Entry] = &[
         compact: false,
     },
     Entry {
-        org: "Airbnb",
-        role: "Self-Employed Property Manager (Owner-Operator)",
+        org: "Self-Employed",
+        role: "Airbnb Host & Property Manager (Owner-Operator)",
         when: "Jul. 2017 – Jan. 2020",
         desc: "",
         place: "Flushing, NY",
