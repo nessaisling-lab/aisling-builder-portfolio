@@ -175,7 +175,7 @@ pub const EDUCATION: &[Entry] = &[
     },
     Entry {
         org: "Per Scholas",
-        role: "IT Support — CompTIA A+, Google IT Support, ServiceNow ITSM",
+        role: "IT Support — CompTIA A+, Google IT Support",
         when: "Grad. Oct. 2025",
         desc: "",
         place: "",

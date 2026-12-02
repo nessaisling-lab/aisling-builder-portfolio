@@ -15,7 +15,7 @@
   ],
   "education": [
     {"org": "Pursuit", "role": "AI-Native Builder (Inaugural Cohort)", "when": "May 2026 – Present", "desc": "600+ hour, 7-month in-person intensive: 10+ end-to-end builds, 8+ PRDs; client capstone Demo Day Nov. 9, 2026.", "place": "Long Island City, NY", "bullets": [], "compact": false, "compactRest": "AI-Native Builder (Inaugural Cohort), Long Island City, NY", "compactRight": "May 2026 – Present"},
-    {"org": "Per Scholas", "role": "IT Support — CompTIA A+, Google IT Support, ServiceNow ITSM", "when": "Grad. Oct. 2025", "desc": "", "place": "", "bullets": [], "compact": true, "compactRest": "IT Support — CompTIA A+, Google IT Support, ServiceNow ITSM", "compactRight": "Grad. Oct. 2025"},
+    {"org": "Per Scholas", "role": "IT Support — CompTIA A+, Google IT Support", "when": "Grad. Oct. 2025", "desc": "", "place": "", "bullets": [], "compact": true, "compactRest": "IT Support — CompTIA A+, Google IT Support", "compactRight": "Grad. Oct. 2025"},
     {"org": "Vaughn College", "role": "Aircraft Mechanic Airframe & Powerplant (coursework complete)", "when": "", "desc": "", "place": "Flushing, NY", "bullets": [], "compact": true, "compactRest": "Aircraft Mechanic Airframe & Powerplant (coursework complete)", "compactRight": "Flushing, NY"}
   ],
   "skills": [

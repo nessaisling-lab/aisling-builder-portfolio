@@ -860,7 +860,7 @@ pub const SCHOOLS: &[Job] = &[
         when: "Oct 2025",
         org: "Per Scholas",
         role: "IT Support",
-        body: "CompTIA A+, Google IT Support Professional Certificate, ServiceNow ITSM Fundamentals.",
+        body: "CompTIA A+, Google IT Support Professional Certificate.",
     },
     Job {
         when: "Coursework complete",
