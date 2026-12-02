@@ -338,9 +338,10 @@ fn Home(root: String) -> Element {
                     }
                     h1 { id: "who", "I build with AI the way a smith works a forge." }
                     p { class: "story",
-                        "I make the architecture calls, write the specs, and review, test and ship what
-                         comes out. Rust first, on purpose: a compiler that checks the promise is a
-                         promise you can keep."
+                        "In this age, software is forged. AI is my forge and Claude Code its fire; data
+                         and language are the ore, my prompts are the hammer, and nothing leaves the anvil
+                         that I didn't first imagine. Rust first, on purpose: a compiler that checks the
+                         promise is a promise you can keep."
                     }
                     div { class: "actions",
                         a { class: "nb-btn is-primary", href: "{root}assets/docs/resume/resume-letter.pdf", "Résumé (PDF)" }
