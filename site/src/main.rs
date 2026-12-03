@@ -198,9 +198,12 @@ fn page(root: &str, path: &str, title: &str, desc: &str, body: Element) -> Strin
         String::new()
     };
     // Case studies share their own card (tools/og-cards.mjs); every other page, the site's.
+    // ponytail: hand-bumped version, so LinkedIn and others re-fetch a card after it's redrawn
+    // (they cache images by URL for days). Bump OG_VERSION whenever the cards change.
+    const OG_VERSION: &str = "2";
     let og = match path.strip_prefix("work/").map(|s| s.trim_end_matches('/')) {
-        Some(slug) if !slug.is_empty() => format!("assets/og/{slug}.png"),
-        _ => "assets/og-image.png".to_string(),
+        Some(slug) if !slug.is_empty() => format!("assets/og/{slug}.png?v={OG_VERSION}"),
+        _ => format!("assets/og-image.png?v={OG_VERSION}"),
     };
     let header = dioxus_ssr::render_element(rsx! { Top { root: root.to_string(), here: path.to_string() } });
     let footer = dioxus_ssr::render_element(rsx! { Foot { root: root.to_string() } });
