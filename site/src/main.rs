@@ -75,7 +75,7 @@ fn main() -> std::io::Result<()> {
 
     let experience = rsx! { Experience { root: "../".to_string() } };
     write(&out.join("experience/index.html"), &page("../", "experience/", "Experience",
-        "Where Aisling has worked: the Pursuit client capstone, Nisaba, Architechne, and a business of her own.",
+        "Where Aisling has worked: Gala Guest Hub for an NYC nonprofit client, Nisaba, Architechne, and a business of her own.",
         experience), &mut written)?;
 
     let school = rsx! { School { root: "../".to_string() } };
@@ -351,7 +351,7 @@ fn Home(root: String) -> Element {
                 // What she's after, and what's new, on a note under her card.
                 dl { class: "nb-spec now-list",
                     dt { "Looking" } dd { "Rust, security and privacy, AI, and backend roles in New York, on-site or hybrid." }
-                    dt { "Capstone" } dd { "Presented at Pursuit Demo Day on Nov 9, 2026, then handed the code and docs to the client." }
+                    dt { "Demo Day" } dd { "Presented at Pursuit Demo Day on Nov 9, 2026, then handed the code and docs to the client." }
                     dt { "Recently" } dd { "Found and closed a forgery path in HouseCheck's signed export by writing an independent verifier." }
                 }
                 }
@@ -399,7 +399,7 @@ fn Home(root: String) -> Element {
                 a { class: "drawer", href: "{root}experience/",
                     span { class: "pull", "aria-hidden": "true" }
                     span { class: "drawer-t", "Experience" }
-                    span { class: "drawer-s", "The client capstone, Nisaba, Architechne, my own business" }
+                    span { class: "drawer-s", "Gala Guest Hub, Nisaba, Architechne, my own business" }
                 }
                 a { class: "drawer", href: "{root}integration/",
                     span { class: "pull", "aria-hidden": "true" }
@@ -429,7 +429,7 @@ fn Home(root: String) -> Element {
                     "I ran a short-term-rental business on my own, then did data analysis and lead
                      generation at Architechne. After Per Scholas IT Support, I joined the inaugural
                      cohort of Pursuit's AI-Native Builder program, where I was technical lead and
-                     repo admin on a client capstone."
+                     repo admin on Gala Guest Hub, built for an NYC nonprofit client."
                 }
                 p {
                     "Today I build with Claude Code, Gemini and local models like Qwen. They do the
@@ -930,7 +930,7 @@ fn Integration(root: String) -> Element {
         section { class: "wrap block",
             h2 { class: "block-h", "Proof" }
             p { class: "deck",
-                "The gala capstone: a ticketing-platform import that keeps staff corrections, and a
+                "Gala Guest Hub: a ticketing-platform import that keeps staff corrections, and a
                  Salesforce sync tested against a stand-in org."
             }
             p { class: "more",
@@ -975,7 +975,7 @@ fn Experience(root: String) -> Element {
                 div { class: "chart-head",
                     h1 { id: "exp-h", "Experience" }
                     p { class: "deck",
-                        "A client capstone, a terminal I'm building solo, data work, and a business I ran on
+                        "A client project for an NYC nonprofit, a terminal I'm building solo, data work, and a business I ran on
                          my own. The same habit runs through all of it: own the thing end to end."
                     }
                 }

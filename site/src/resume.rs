@@ -59,7 +59,7 @@ on small teams, with Claude Code. Inaugural cohort, Pursuit AI-Native Builder.";
 
 pub const EXPERIENCE: &[Entry] = &[
     Entry {
-        org: "Pursuit Client Capstone (NYC Nonprofit)",
+        org: "Gala Guest Hub (NYC nonprofit client)",
         role: "Technical Lead & Repo Admin",
         when: "Sep. – Nov. 2026",
         desc: "Gala guest list, private sponsor portal, and offline-first iPad check-in (React + \
@@ -167,7 +167,7 @@ pub const EDUCATION: &[Entry] = &[
         org: "Pursuit",
         role: "AI-Native Builder (Inaugural Cohort)",
         when: "May 2026 – Present",
-        desc: "600+ hour, 7-month in-person intensive: 10+ end-to-end builds, 8+ PRDs; client capstone \
+        desc: "600+ hour, 7-month in-person intensive: 10+ end-to-end builds, 8+ PRDs; \
                Demo Day Nov. 9, 2026.",
         place: "Long Island City, NY",
         bullets: &[],

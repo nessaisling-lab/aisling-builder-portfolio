@@ -81,7 +81,7 @@ pub const BUILDS: &[Build] = &[
     Build {
         slug: "housecheck",
         name: "HouseCheck",
-        kicker: "Pursuit L2 · Cycle 4 capstone",
+        kicker: "Pursuit L2 · Cycle 4 project",
         year: "2026",
         group: Group::Integrity,
         line: "Carfax for NYC apartments: a Building Health Card scored from public city data, \
@@ -183,8 +183,8 @@ pub const BUILDS: &[Build] = &[
     },
     Build {
         slug: "gala-guest-list",
-        name: "Gala Guest List Tool",
-        kicker: "Pursuit L3 · client capstone",
+        name: "Gala Guest Hub",
+        kicker: "Pursuit L3 · NYC nonprofit client",
         year: "2026",
         group: Group::Team,
         line: "One guest list for a NYC nonprofit's annual gala: a staff app, a private sponsor \
@@ -818,7 +818,7 @@ pub struct Job {
 pub const JOBS: &[Job] = &[
     Job {
         when: "Sep – Nov 2026",
-        org: "Pursuit client capstone (NYC nonprofit)",
+        org: "Gala Guest Hub (NYC nonprofit client)",
         role: "Technical lead & repo admin",
         body: "Gala guest list, sponsor portal and offline iPad check-in on a team of four. Postgres \
                row-level security, hashed single-purpose tokens, an append-only change log, a \
@@ -853,8 +853,8 @@ pub const SCHOOLS: &[Job] = &[
         when: "May 2026 – now",
         org: "Pursuit",
         role: "AI-Native Builder, inaugural cohort",
-        body: "600+ hour, 7-month in-person intensive: 10+ end-to-end builds and 8+ PRDs. Client \
-               capstone Demo Day: November 9, 2026.",
+        body: "600+ hour, 7-month in-person intensive: 10+ end-to-end builds and 8+ PRDs. Demo Day: \
+               November 9, 2026.",
     },
     Job {
         when: "Oct 2025",
@@ -924,7 +924,7 @@ pub const STACK: &[Row] = &[
 /// Facts plotted along each job's track on the Experience sky, in track order. Each one
 /// restates part of that job's own body text.
 pub const JOB_FACTS: &[(&str, &[&str])] = &[
-    ("Pursuit client capstone (NYC nonprofit)", &["Offline iPad check-in", "180 of 223 merged PRs",
+    ("Gala Guest Hub (NYC nonprofit client)", &["Offline iPad check-in", "180 of 223 merged PRs",
         "Postgres row-level security", "Salesforce sync, stand-in org"]),
     ("Nisaba Capital Charting", &["~25k lines of native Rust", "132 tests · zero warnings", "Built solo in 30 days"]),
     ("Architechne", &["Python + AI scraper", "Manual research cut about 50%", "MySQL territory database"]),
