@@ -441,7 +441,7 @@ pub const BUILDS: &[Build] = &[
             Fig { v: "~25k", k: "lines of Rust, solo, 30 days" },
             Fig { v: "132", k: "tests · 0 warnings" },
             Fig { v: "46", k: "SQLx migrations" },
-            Fig { v: "+37.06%", k: "paper-trade ROI, verified" },
+            Fig { v: "12", k: "data APIs · 10 native scrapers" },
         ],
         stack: &["Rust", "Iced", "axum", "SQLx", "Swiss Ephemeris", "WGSL shaders"],
         links: &[
@@ -471,9 +471,9 @@ pub const BUILDS: &[Build] = &[
             },
             Section {
                 title: "What it doesn't do",
-                lead: "Paper trading only.",
+                lead: "It doesn't trade real money or make forecasts.",
                 points: &[
-                    "The +37.06% is verified paper-trade ROI, not real money and not a forecast.",
+                    "Its trading account is a paper-trading simulation, not real money.",
                     "Pre-revenue. Presented at Pursuit Demo Day on May 6, 2026, to Pursuit staff, \
                      fellow Builders and a Fortune 500 industry reviewer.",
                 ],

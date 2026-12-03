@@ -92,7 +92,7 @@ pub const EXPERIENCE: &[Entry] = &[
             "Built a ~25k-line Rust app solo in 30 days: 12 data APIs, 10 native scrapers, 46 SQLx \
              migrations, an axum sidecar, a sub-arcsecond ephemeris engine; 132 tests, zero \
              warnings, Windows installer",
-            "Reached +37.06% verified paper-trade ROI; presented at Pursuit Demo Day to staff, fellow \
+            "Presented at Pursuit Demo Day to staff, fellow \
              Builders, and a Fortune 500 reviewer",
         ],
         compact: false,
