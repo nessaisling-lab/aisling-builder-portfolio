@@ -292,6 +292,26 @@ pub const BUILDS: &[Build] = &[
                 ],
             },
             Section {
+                title: "Privacy after the gala",
+                lead: "A guest list is personal data, so the build plans for the day after the gala.",
+                points: &[
+                    "Guests' contact details are deleted 60 days after the gala by a daily job, every \
+                     copy included: change-log history, email logs and import records. Names and \
+                     sponsors' own details stay.",
+                    "Dietary and accessibility answers count as health information. They're deleted \
+                     after the gala, and the client keeps only that gala's totals (how many vegan \
+                     meals, how many wheelchair seats), never tied to a person.",
+                    "On a private build after the handoff: free text that can hold contact details is \
+                     deleted whole, because a phone-number pattern misses other countries' numbers or \
+                     eats transaction IDs. The staff guest-list download carries seating only; \
+                     contacts and health answers stay in reports that log who opened them.",
+                    "Before real data goes in: an AI-assisted audit with every finding re-checked \
+                     against the code. Two suggested fixes were dropped because they would lose data: \
+                     wiping an iPad's unsynced check-ins when its access ends, and refusing payments \
+                     for a past gala when checks arrive late.",
+                ],
+            },
+            Section {
                 title: "Demo Day and the handoff",
                 lead: "Presented at Pursuit Demo Day at Scandinavia House on November 9, 2026, with the \
                        code and docs handed to the client on November 10.",
